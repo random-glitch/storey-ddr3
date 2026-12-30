@@ -1,0 +1,14 @@
+project/db/
+project/incremental_db/
+project/output_files/
+project/*.qws
+project/greybox_tmp/
+qsys/system/
+qsys/*.sopcinfo
+qsys/.qsys_edit/
+*.log
+*.sof
+*.rbf
+*.jdi
+*.rpt
+project/*_summary.csv

@@ -1,0 +1,14 @@
+[Unit]
+Description=Mask PCIe errors on the Catapult FPGA root port (JTAG reloads drop the link)
+After=systemd-udev-settle.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=PCIE_ROOT_PORT=0000:80:02.0
+# Optional safety guard (example: Xeon E5 v4 root port = 0x6f04)
+# Environment=EXPECTED_DEV_ID=0x6f04
+ExecStart=/usr/local/sbin/catapult-mask-aer
+
+[Install]
+WantedBy=multi-user.target
